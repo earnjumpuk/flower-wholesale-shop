@@ -1,0 +1,36 @@
+:root{
+  --bg:#fbf7f4;--card:#ffffff;--ink:#2b1d22;--muted:#6f5a61;--line:#eadfe2;
+  --rose:#c2456b;--rose-d:#9c2f52;--leaf:#3f7d5a;--warn:#b86e00;--bad:#c0392b;
+  --warn-bg:#fff4e0;--bad-bg:#fdeceb;--ok-bg:#e9f5ee;--shadow:0 6px 20px rgba(60,20,35,.08);
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai","Sarabun",system-ui,sans-serif}
+a{color:var(--rose-d)}
+header.top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header.top .in{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:22px;color:var(--rose-d);text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand small{font-weight:400;font-size:13px;color:var(--muted);display:block}
+nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav a{padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--ink)}
+nav a.on,nav a:hover{background:var(--ok-bg);color:var(--leaf)}
+.wrap{max-width:1200px;margin:0 auto;padding:20px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.2;margin:8px 0}
+h2{font-size:22px;margin:0 0 12px}
+.muted{color:var(--muted)}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1.5px solid var(--rose);background:var(--rose);color:#fff;min-height:42px;padding:0 16px;font-weight:600}
+button.ghost{background:transparent;color:var(--rose-d)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+input,select{font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.card{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:18px}
+.pill{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;font-weight:600}
+.pill.ok{background:var(--ok-bg);color:var(--leaf)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.bad{background:var(--bad-bg);color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 20px}
+@media print{header.top,nav,button{display:none}}
