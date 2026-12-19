@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>บ้านดอกไม้ประดิษฐ์ ขายส่ง — สั่งอุปกรณ์ทำดอกไม้ปลอม</title>
+<meta name="description" content="สั่งซื้ออุปกรณ์ทำดอกไม้ปลอมราคาส่ง ผ้าซาติน กระดาษย่น ลวด เทปพันก้าน เกสร เครื่องมือ ยิ่งซื้อมากยิ่งถูก ส่งฟรีเมื่อครบ 3,000 บาท">
+<meta property="og:title" content="บ้านดอกไม้ประดิษฐ์ ขายส่งอุปกรณ์ทำดอกไม้ปลอม">
+<meta property="og:description" content="ราคาขั้นบันได ยิ่งซื้อมากยิ่งถูก เลือกสินค้า ใส่ตะกร้า แล้วส่งออเดอร์ได้ทันที">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center;margin-bottom:14px}
+@media(max-width:800px){.hero{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.steps div{background:var(--card);border-radius:12px;padding:12px;box-shadow:var(--shadow);font-size:14px}
+.steps b{display:block;color:var(--rose-d);font-size:17px}
+.contact{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 20px}
+.contact a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:var(--card);box-shadow:var(--shadow);text-decoration:none;font-weight:600}
+.contact a.line{background:#06c755;color:#fff}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:20px;align-items:start}
+@media(max-width:980px){.layout{grid-template-columns:1fr}}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filters button{min-height:36px;font-weight:500;background:#fff;color:var(--ink);border-color:var(--line)}
+.filters button[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+#q{flex:1 1 200px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.prod{display:flex;flex-direction:column;gap:8px}
+.prod h3{font-size:16px;margin:0;line-height:1.35}
+.prod .sku{font-size:13px;color:var(--muted)}
+.price{font-size:22px;font-weight:700;color:var(--rose-d)}
+.price small{font-size:13px;font-weight:400;color:var(--muted)}
+.tiers{font-size:13px;background:var(--bg);border-radius:8px;padding:6px 10px}
+.tiers div{display:flex;justify-content:space-between}
+.buy{display:flex;gap:8px;margin-top:auto}
+.buy input{width:90px;font-size:16px}
+.buy button{flex:1}
+.swatch{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--rose),#f3a6bd,var(--leaf))}
+aside.cart{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto}
+@media(max-width:980px){aside.cart{position:static;max-height:none}}
+.cline{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.cline .rm{background:none;border:0;color:var(--bad);min-height:32px;padding:0;font-weight:400;font-size:13px;justify-self:start}
+.cline .hint{grid-column:1/-1;color:var(--leaf);font-size:13px}
+.sum{display:flex;justify-content:space-between;font-size:15px;padding:3px 0}
+.sum.g{font-size:19px;font-weight:700;border-top:2px solid var(--ink);margin-top:6px;padding-top:8px}
+#orderForm{display:grid;gap:10px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+#orderForm label{font-size:14px;font-weight:600;display:grid;gap:4px}
+#orderForm input,#orderForm textarea{font-size:16px;width:100%}
+#orderForm textarea{font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;min-height:70px;resize:vertical}
+#sendLine{background:#06c755;border-color:#06c755}
+.mbar{display:none}
+@media(max-width:980px){
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);box-shadow:0 -4px 16px rgba(60,20,35,.12);padding:10px 16px;gap:12px;align-items:center}
+  .mbar span{flex:1;font-weight:700}
+  body{padding-bottom:70px}
+}
+#toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:7}
+#toast.on{opacity:1}
+#doneMsg{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:10px;font-size:13px;max-height:220px;overflow:auto}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="./">🌸 บ้านดอกไม้ประดิษฐ์<small>ขายส่งอุปกรณ์ทำดอกไม้ปลอม</small></a>
+  <nav><a class="on" href="#shop">สินค้า</a><a href="#cart">ตะกร้า (<span id="navCount">0</span>)</a></nav>
+</div></header>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <h1>สั่งอุปกรณ์ทำดอกไม้ปลอม ราคาส่ง</h1>
+      <p class="muted" style="margin:0">ยิ่งซื้อมาก ราคาต่อหน่วยยิ่งถูกลงอัตโนมัติ · ราคาไม่รวม VAT 7% · ส่งฟรีเมื่อยอดสินค้าครบ ฿3,000</p>
+      <div class="contact" id="contact"></div>
+    </div>
+    <div class="steps">
+      <div><b>1. เลือก</b>ใส่จำนวนแล้วกดใส่ตะกร้า</div>
+      <div><b>2. กรอก</b>ชื่อร้าน เบอร์ ที่อยู่ส่ง</div>
+      <div><b>3. ส่ง</b>ออเดอร์ทาง LINE หรือคัดลอก</div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <main id="shop">
+      <div class="filters" id="filters"></div>
+      <div class="filters"><input id="q" type="search" placeholder="ค้นหา เช่น ลวด, ซาติน, เกสร" aria-label="ค้นหาสินค้า"></div>
+      <div class="grid" id="grid"></div>
+      <p class="muted" id="empty" hidden>ไม่พบสินค้าที่ค้นหา</p>
+    </main>
+
+    <aside class="card cart" id="cart" aria-label="ตะกร้าสินค้า">
+      <h2>ตะกร้าของคุณ</h2>
+      <div id="lines"></div>
+      <p class="muted" id="cartEmpty">ยังไม่มีสินค้าในตะกร้า เลือกสินค้าทางซ้ายได้เลย</p>
+      <div id="totals" hidden>
+        <div class="sum"><span>ยอดสินค้า (ก่อน VAT)</span><span id="tSub"></span></div>
+        <div class="sum"><span>VAT 7%</span><span id="tVat"></span></div>
+        <div class="sum"><span>ค่าจัดส่ง</span><span id="tShip"></span></div>
+        <div class="sum g"><span>ยอดสุทธิ</span><span id="tGrand"></span></div>
+        <p class="muted" id="shipHint" style="font-size:13px;margin:4px 0 0"></p>
+
+        <form id="orderForm">
+          <label>ชื่อร้าน / ชื่อผู้สั่ง *<input id="oName" required maxlength="80" autocomplete="organization"></label>
+          <label>เบอร์โทร *<input id="oPhone" required type="tel" maxlength="20" autocomplete="tel" inputmode="tel"></label>
+          <label>ที่อยู่จัดส่ง *<textarea id="oAddr" required maxlength="300" autocomplete="street-address"></textarea></label>
+          <label>หมายเหตุ<input id="oNote" maxlength="200" placeholder="เช่น ต้องการใบกำกับภาษี"></label>
+          <button type="submit" id="sendLine">ส่งออเดอร์ทาง LINE</button>
+          <button type="button" class="ghost" id="copyBtn">คัดลอกออเดอร์</button>
+          <button type="button" class="ghost" id="clearBtn">ล้างตะกร้า</button>
+          <div id="doneMsg" hidden></div>
+        </form>
+      </div>
+    </aside>
+  </div>
+</div>
+<div class="mbar"><span id="mTotal">฿0.00</span><button type="button" id="mGo">ดูตะกร้า / สั่งซื้อ</button></div>
+<footer>ราคาและสต๊อกอัปเดตเมื่อ <span id="upd"></span> · ร้านจะยืนยันยอดและสต๊อกอีกครั้งก่อนชำระเงิน</footer>
+<div id="toast" role="status"></div>
+
+<!-- ===== ตั้งค่าช่องทางติดต่อร้าน: ใส่ค่าจริงแล้วอัปโหลดใหม่ (เว้นว่างไว้ = ไม่แสดงปุ่ม) ===== -->
+<script>
+window.SHOP_CONTACT = {
+  line: "",      // LINE Official Account เช่น "@flowershop" (ใส่ @ ด้วย) — ใช้ส่งออเดอร์เข้า LINE ร้าน
+  phone: "",     // เบอร์โทรร้าน เช่น "081-234-5678"
+  facebook: ""   // ลิงก์เพจ เช่น "https://facebook.com/yourpage"
+};
+</script>
+<script src="data/products.js"></script>
+<script src="assets/shop.js"></script>
+<script>
+{
+const S = window.SHOP, C = window.SHOP_CONTACT || {}, $ = id => document.getElementById(id);
+let cat = "ทั้งหมด", cart = {};
+try { cart = JSON.parse(localStorage.getItem("fw-cart") || "{}"); } catch (e) {}
+const save = () => { try { localStorage.setItem("fw-cart", JSON.stringify(cart)); } catch (e) {} };
+const toast = t => { $("toast").textContent = t; $("toast").classList.add("on"); setTimeout(() => $("toast").classList.remove("on"), 2000); };
+
+// ช่องทางติดต่อ
+const lineId = (C.line || "").trim();
+const contact = [];
+if (lineId) contact.push(`<a class="line" href="https://line.me/R/ti/p/${encodeURIComponent(lineId)}">LINE ${S.esc(lineId)}</a>`);
+if (C.phone) contact.push(`<a href="tel:${S.esc(C.phone.replace(/[^0-9+]/g, ""))}">โทร ${S.esc(C.phone)}</a>`);
+if (C.facebook) contact.push(`<a href="${S.esc(C.facebook)}">Facebook</a>`);
+$("contact").innerHTML = contact.join("");
+if (!lineId) { $("sendLine").textContent = "สร้างออเดอร์"; }
+
+$("upd").textContent = (window.INVENTORY && window.INVENTORY.updated) || "-";
+const cats = ["ทั้งหมด", ...new Set(S.products.map(p => p.category))];
+$("filters").innerHTML = cats.map(c => `<button type="button" data-c="${S.esc(c)}" aria-pressed="${c === cat}">${S.esc(c)}</button>`).join("");
+$("filters").addEventListener("click", e => {
+  const c = e.target.dataset.c; if (!c) return; cat = c;
+  $("filters").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === cat));
+  renderGrid();
+});
+$("q").addEventListener("input", renderGrid);
+
+function renderGrid() {
+  const q = $("q").value.trim().toLowerCase();
+  const list = S.products.filter(p => (cat === "ทั้งหมด" || p.category === cat) &&
+    (!q || (p.name + " " + p.sku + " " + p.category).toLowerCase().includes(q)));
+  $("empty").hidden = list.length > 0;
+  $("grid").innerHTML = list.map(p => {
+    const st = S.status(p);
+    const badge = st === "out" ? '<span class="pill bad">สินค้าหมด</span>' :
+      st === "low" ? `<span class="pill warn">เหลือ ${p.stock} ${S.esc(p.unit)}</span>` : '<span class="pill ok">มีสินค้า</span>';
+    const tiers = (p.tiers || []).map(t => `<div><span>ตั้งแต่ ${t.min} ${S.esc(p.unit)}</span><b>฿${S.baht(t.price)}</b></div>`).join("");
+    const def = Math.min(p.tiers && p.tiers[0] ? p.tiers[0].min : 1, Math.max(p.stock, 1));
+    return `<article class="card prod">
+      <div class="swatch"></div><div>${badge}</div>
+      <h3>${S.esc(p.name)}</h3>
+      <div class="sku">${S.esc(p.sku)} · ${S.esc(p.category)}</div>
+      <div class="price">฿${S.baht(p.price)} <small>/ ${S.esc(p.unit)}</small></div>
+      ${tiers ? `<div class="tiers">${tiers}</div>` : ""}
+      <form class="buy" data-sku="${S.esc(p.sku)}">
+        <input type="number" inputmode="numeric" min="1" max="${p.stock}" value="${def}" aria-label="จำนวน ${S.esc(p.name)}" ${st === "out" ? "disabled" : ""}>
+        <button type="submit" ${st === "out" ? "disabled" : ""}>${st === "out" ? "หมดชั่วคราว" : "ใส่ตะกร้า"}</button>
+      </form>
+    </article>`;
+  }).join("");
+}
+$("grid").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, sku = f.dataset.sku, p = S.bySku[sku];
+  const qty = Math.floor(Number(f.querySelector("input").value));
+  if (!p || !(qty > 0)) return;
+  const next = (cart[sku] || 0) + qty;
+  if (next > p.stock) { cart[sku] = p.stock; toast(`มีสินค้าเพียง ${p.stock} ${p.unit}`); }
+  else { cart[sku] = next; toast("เพิ่มลงตะกร้าแล้ว"); }
+  save(); renderCart();
+});
+
+function renderCart() {
+  for (const sku in cart) { const p = S.bySku[sku]; if (!p || p.stock <= 0) delete cart[sku]; else if (cart[sku] > p.stock) cart[sku] = p.stock; }
+  const q = S.quote(Object.entries(cart).map(([sku, qty]) => ({sku, qty})));
+  $("cartEmpty").hidden = q.rows.length > 0;
+  $("totals").hidden = q.rows.length === 0;
+  $("lines").innerHTML = q.rows.map(r => {
+    const nt = S.nextTier(r.p, r.qty);
+    const hint = nt && nt.min <= r.p.stock ? `<span class="hint">ซื้ออีก ${nt.min - r.qty} ${S.esc(r.p.unit)} ได้ราคา ฿${S.baht(nt.price)}/หน่วย</span>` : "";
+    return `<div class="cline">
+      <span>${S.esc(r.p.name)}<br><span class="muted">${r.qty} ${S.esc(r.p.unit)} × ฿${S.baht(r.unit)}</span></span>
+      <b>฿${S.baht(r.total)}</b>
+      <button class="rm" type="button" data-rm="${S.esc(r.p.sku)}">ลบ</button>${hint}
+    </div>`;
+  }).join("");
+  $("tSub").textContent = "฿" + S.baht(q.subtotal);
+  $("tVat").textContent = "฿" + S.baht(q.vat);
+  $("tShip").textContent = q.ship ? "฿" + S.baht(q.ship) : "ฟรี";
+  $("tGrand").textContent = "฿" + S.baht(q.grand);
+  $("mTotal").textContent = q.rows.length ? `${q.rows.length} รายการ · ฿${S.baht(q.grand)}` : "ตะกร้าว่าง";
+  $("navCount").textContent = q.rows.length;
+  $("shipHint").textContent = q.ship ? `ซื้อเพิ่มอีก ฿${S.baht(S.FREE_SHIP_MIN - q.subtotal)} ส่งฟรี` : "";
+  return q;
+}
+$("lines").addEventListener("click", e => { const s = e.target.dataset.rm; if (s) { delete cart[s]; save(); renderCart(); } });
+$("clearBtn").addEventListener("click", () => { cart = {}; save(); renderCart(); $("doneMsg").hidden = true; });
+$("mGo").addEventListener("click", () => $("cart").scrollIntoView({behavior: "smooth"}));
+
+function orderText() {
+  const q = renderCart();
+  const d = new Date(), no = "OD" + d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0") + "-" + String(d.getHours()).padStart(2, "0") + String(d.getMinutes()).padStart(2, "0");
+  return [`🌸 ออเดอร์ขายส่ง ${no}`,
+    `ผู้สั่ง: ${$("oName").value.trim()}`, `โทร: ${$("oPhone").value.trim()}`, `ส่งที่: ${$("oAddr").value.trim()}`,
+    ...($("oNote").value.trim() ? [`หมายเหตุ: ${$("oNote").value.trim()}`] : []), "",
+    ...q.rows.map((r, i) => `${i + 1}. ${r.p.name} (${r.p.sku}) ${r.qty} ${r.p.unit} × ${S.baht(r.unit)} = ${S.baht(r.total)}`), "",
+    `ยอดสินค้า ${S.baht(q.subtotal)} | VAT 7% ${S.baht(q.vat)} | ค่าส่ง ${q.ship ? S.baht(q.ship) : "ฟรี"}`,
+    `ยอดสุทธิ ${S.baht(q.grand)} บาท`].join("\n");
+}
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) { return false; }
+}
+$("orderForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const text = orderText();
+  const ok = await copy(text);
+  $("doneMsg").hidden = false;
+  if (lineId) {
+    $("doneMsg").textContent = "กำลังเปิด LINE ร้าน ถ้าข้อความไม่ขึ้นเอง ให้กดวาง (ข้อความถูกคัดลอกไว้แล้ว)\n\n" + text;
+    location.href = `https://line.me/R/oaMessage/${encodeURIComponent(lineId)}/?${encodeURIComponent(text)}`;
+  } else {
+    $("doneMsg").textContent = (ok ? "คัดลอกออเดอร์แล้ว นำไปวางส่งให้ร้านได้เลย\n\n" : "คัดลอกข้อความด้านล่างส่งให้ร้าน\n\n") + text;
+  }
+});
+$("copyBtn").addEventListener("click", async () => {
+  if (!$("orderForm").reportValidity()) return;
+  const text = orderText();
+  const ok = await copy(text);
+  $("doneMsg").hidden = false;
+  $("doneMsg").textContent = (ok ? "คัดลอกแล้ว\n\n" : "คัดลอกข้อความด้านล่าง\n\n") + text;
+  if (ok) toast("คัดลอกออเดอร์แล้ว");
+});
+// จำข้อมูลผู้สั่งไว้ในเครื่องลูกค้า ครั้งหน้าไม่ต้องกรอกใหม่
+["oName", "oPhone", "oAddr"].forEach(id => {
+  try { $(id).value = localStorage.getItem("fw-" + id) || ""; } catch (e) {}
+  $(id).addEventListener("change", () => { try { localStorage.setItem("fw-" + id, $(id).value); } catch (e) {} });
+});
+
+renderGrid(); renderCart();
+}
+</script>
+</body>
+</html>
